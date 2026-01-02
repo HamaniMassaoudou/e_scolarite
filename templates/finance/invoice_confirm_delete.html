@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Supprimer la facture - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0">Confirmer la suppression</h4>
+            </div>
+            <div class="card-body text-center">
+                <p class="lead">Êtes-vous sûr de vouloir supprimer cette facture ?</p>
+                <p><strong>Élève :</strong> {{ invoice.student.user.get_full_name }}<br>
+                <strong>Libellé :</strong> {{ invoice.title }}<br>
+                <strong>Montant :</strong> {{ invoice.amount }} FCFA</p>
+                <p class="text-muted">Cette action supprimera également l'historique des paiements associés.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+                    <a href="{% url 'invoice_list' %}" class="btn btn-secondary">Annuler</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des Élèves - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Liste des Élèves</h2>
+    <a href="{% url 'student_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Ajouter un élève</a>
+    <!--<button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Ajouter un élève</button>-->
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Matricule</th>
+                        <th>Nom & Prénom</th>
+                        <th>Classe</th>
+                        <th>Date de Naissance</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.registration_number }}</td>
+                        <td>{{ student.user.get_full_name }}</td>
+                        <td>{{ student.classroom.name }}</td>
+                        <td>{{ student.date_of_birth }}</td>
+                        <td>
+                            <a href="{% url 'student_detail' student.pk %}" class="btn btn-sm btn-info text-white"><i class="bi bi-eye"></i></a>
+                            <button class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></button>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">Aucun élève trouvé.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

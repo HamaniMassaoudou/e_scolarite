@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Détails de l'élève - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Détails de l'élève</h4>
+                    <div>
+                        <a href="{% url 'student_update' student.pk %}" class="btn btn-warning btn-sm">
+                            <i class="bi bi-pencil"></i> Modifier
+                        </a>
+                        <a href="{% url 'student_list' %}" class="btn btn-secondary btn-sm ms-2">
+                            <i class="bi bi-arrow-left"></i> Retour
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="mb-3">
+                                <img src="{% static 'img/default-avatar.png' %}" 
+                                     alt="Photo de profil" 
+                                     class="img-thumbnail" 
+                                     style="width: 200px; height: 200px; object-fit: cover;">
+                            </div>
+                            <h4>{{ student.user.get_full_name }}</h4>
+                            <p class="text-muted">
+                                <i class="bi bi-person-badge"></i> {{ student.registration_number }}
+                            </p>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h5 class="border-bottom pb-2">Informations personnelles</h5>
+                                    <p><strong>Date de naissance :</strong> {{ student.date_of_birth|date:"d/m/Y" }}</p>
+                                    <p><strong>Email :</strong> {{ student.user.email }}</p>
+                                    <p><strong>Nom d'utilisateur :</strong> {{ student.user.username }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="border-bottom pb-2">Informations scolaires</h5>
+                                    <p><strong>Classe :</strong> 
+                                        {% if student.classroom %}
+                                            {{ student.classroom.name }} ({{ student.classroom.level }})
+                                        {% else %}
+                                            Non assigné
+                                        {% endif %}
+                                    </p>
+                                    <p><strong>Parent :</strong> 
+                                        {% if student.parent %}
+                                            {{ student.parent.get_full_name }}
+                                        {% else %}
+                                            Non assigné
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Onglets pour plus d'informations -->
+                            <ul class="nav nav-tabs" id="studentTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="notes-tab" data-bs-toggle="tab" 
+                                            data-bs-target="#notes" type="button" role="tab" 
+                                            aria-controls="notes" aria-selected="true">
+                                        Notes
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="absences-tab" data-bs-toggle="tab" 
+                                            data-bs-target="#absences" type="button" role="tab" 
+                                            aria-controls="absences" aria-selected="false">
+                                        Absences
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="documents-tab" data-bs-toggle="tab" 
+                                            data-bs-target="#documents" type="button" role="tab" 
+                                            aria-controls="documents" aria-selected="false">
+                                        Documents
+                                    </button>
+                                </li>
+                            </ul>
+                            
+                            <div class="tab-content p-3 border border-top-0 rounded-bottom" id="studentTabsContent">
+                                <div class="tab-pane fade show active" id="notes" role="tabpanel" aria-labelledby="notes-tab">
+                                    <p class="text-muted fst-italic">Aucune note disponible pour le moment.</p>
+                                </div>
+                                <div class="tab-pane fade" id="absences" role="tabpanel" aria-labelledby="absences-tab">
+                                    <p class="text-muted fst-italic">Aucune absence enregistrée.</p>
+                                </div>
+                                <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
+                                    <p class="text-muted fst-italic">Aucun document disponible.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialisation des onglets Bootstrap
+    document.addEventListener('DOMContentLoaded', function() {
+        var tabEls = [].slice.call(document.querySelectorAll('button[data-bs-toggle="tab"]'));
+        tabEls.forEach(function(tabEl) {
+            new bootstrap.Tab(tabEl);
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestion Financière - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gestion des Factures</h2>
+    <div>
+        <span class="me-3 text-danger fw-bold">Total Impayés : {{ total_due }} FCFA</span>
+        <a href="{% url 'invoice_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Générer une facture</a>
+    </div>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Élève</th>
+                        <th>Libellé</th>
+                        <th>Montant</th>
+                        <th>Échéance</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for invoice in invoices %}
+                    <tr>
+                        <td>{{ invoice.student.user.get_full_name }}</td>
+                        <td>{{ invoice.title }}</td>
+                        <td>{{ invoice.amount }} FCFA</td>
+                        <td>{{ invoice.due_date|date:"d/m/Y" }}</td>
+                        <td>
+                            {% if invoice.is_paid %}
+                                <span class="badge bg-success">Payée</span>
+                            {% else %}
+                                <span class="badge bg-danger">En attente</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not invoice.is_paid %}
+                                <a href="{% url 'payment_create_for_invoice' invoice.pk %}" class="btn btn-sm btn-success" title="Enregistrer un paiement"><i class="bi bi-cash"></i></a>
+                            {% endif %}
+                            <a href="{% url 'invoice_update' invoice.pk %}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'invoice_delete' invoice.pk %}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">Aucune facture trouvée.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

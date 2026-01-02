@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Tableau de Bord - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <h2 class="mb-4">Tableau de Bord</h2>
+    
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Élèves</h5>
+                    <p class="card-text h2">120</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Enseignants</h5>
+                    <p class="card-text h2">15</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Absences (Aujourd'hui)</h5>
+                    <p class="card-text h2">4</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Taux de Paiement</h5>
+                    <p class="card-text h2">85%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Évolution des Performances</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="performanceChart" height="100"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Répartition par Niveau</h6>
+                </div>
+                <div class="card-body">
+                    <canvas id="levelChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Graphique de performance (Exemple)
+    const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+    new Chart(ctxPerf, {
+        type: 'line',
+        data: {
+            labels: ['Trim 1', 'Trim 2', 'Trim 3'],
+            datasets: [{
+                label: 'Moyenne Générale',
+                data: [12.5, 13.2, 14.0],
+                borderColor: 'rgb(75, 192, 192)',
+                tension: 0.1
+            }]
+        }
+    });
+
+    // Graphique de répartition (Exemple)
+    const ctxLevel = document.getElementById('levelChart').getContext('2d');
+    new Chart(ctxLevel, {
+        type: 'doughnut',
+        data: {
+            labels: ['Primaire', 'Collège', 'Lycée'],
+            datasets: [{
+                data: [40, 35, 25],
+                backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc']
+            }]
+        }
+    });
+</script>
+{% endblock %}

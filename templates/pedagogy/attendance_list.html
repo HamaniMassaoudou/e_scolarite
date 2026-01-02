@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Gestion des Absences - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Gestion des Absences & Retards</h2>
+    <a href="{% url 'attendance_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Enregistrer une absence</a>
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Élève</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Justifié</th>
+                        <th>Motif</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for att in attendances %}
+                    <tr>
+                        <td>{{ att.student.user.get_full_name }}</td>
+                        <td>{{ att.date|date:"d/m/Y" }}</td>
+                        <td>
+                            {% if att.status == 'PRESENT' %}
+                                <span class="badge bg-success">Présent</span>
+                            {% elif att.status == 'ABSENT' %}
+                                <span class="badge bg-danger">Absent</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">En retard</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if att.is_justified %}
+                                <span class="text-success"><i class="bi bi-check-circle-fill"></i> Oui</span>
+                            {% else %}
+                                <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Non</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ att.reason|truncatechars:30 }}</td>
+                        <td>
+                            <a href="{% url 'attendance_update' att.pk %}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'attendance_delete' att.pk %}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center">Aucun enregistrement trouvé.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

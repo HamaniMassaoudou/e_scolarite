@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ title }} - e-Scolarité{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ title }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="border-bottom pb-2 mb-3">Informations Personnelles</h5>
+                            {{ form.first_name|as_crispy_field }}
+                            {{ form.last_name|as_crispy_field }}
+                            {{ form.date_of_birth|as_crispy_field }}
+                            {{ form.email|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            <h5 class="border-bottom pb-2 mb-3">Informations Académiques</h5>
+                            {{ form.registration_number|as_crispy_field }}
+                            {{ form.classroom|as_crispy_field }}
+                            {{ form.parent|as_crispy_field }}
+                            <h5 class="border-bottom pb-2 mb-3 mt-4">Compte Utilisateur</h5>
+                            {{ form.username|as_crispy_field }}
+                            {{ form.password|as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <a href="{% url 'student_list' %}" class="btn btn-secondary">Annuler</a>
+                        <button type="submit" class="btn btn-success px-4">Enregistrer le dossier</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
